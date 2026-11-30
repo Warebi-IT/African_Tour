@@ -57,9 +57,9 @@ const GalleryCarousel = () => {
       {/* Animated Background Elements */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
         <AnimatedStrings />
-        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-[#B4864F]/30 rounded-full blur-[120px] animate-float-slow mix-blend-multiply opacity-80"></div>
-        <div className="absolute top-20 -right-20 w-[500px] h-[500px] bg-[#B95F3D]/20 rounded-full blur-[100px] animate-float-slow mix-blend-multiply opacity-80" style={{ animationDelay: "2s" }}></div>
-        <div className="absolute -bottom-40 left-1/4 w-[800px] h-[600px] bg-[#E6D5BB]/60 rounded-full blur-[150px] animate-float-slow mix-blend-multiply opacity-80" style={{ animationDelay: "4s" }}></div>
+        <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-[#A98E6D]/30 rounded-full blur-[120px] animate-float-slow mix-blend-multiply opacity-80"></div>
+        <div className="absolute top-20 -right-20 w-[500px] h-[500px] bg-[#A98E6D]/20 rounded-full blur-[100px] animate-float-slow mix-blend-multiply opacity-80" style={{ animationDelay: "2s" }}></div>
+        <div className="absolute -bottom-40 left-1/4 w-[800px] h-[600px] bg-[#D9C6A5]/60 rounded-full blur-[150px] animate-float-slow mix-blend-multiply opacity-80" style={{ animationDelay: "4s" }}></div>
       </div>
 
       {/* Section header */}

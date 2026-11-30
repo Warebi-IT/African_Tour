@@ -19,7 +19,7 @@ const Footer = () => {
                 <AnimatedLogo className="h-full w-full" />
               </div>
  <span className="font-pp-neue-corp-compact text-3xl font-semibold tracking-tight text-cream-card leading-none">
-                African <span className="italic font-medium text-[#D9A876]">Tour</span>
+                African <span className="italic font-medium text-[#D9C6A5]">Tour</span>
               </span>
             </div>
             <p className="text-cream-card/80 text-sm font-dm-sans font-medium leading-relaxed">

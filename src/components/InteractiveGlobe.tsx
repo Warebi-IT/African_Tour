@@ -156,7 +156,7 @@ const InteractiveGlobe: React.FC<InteractiveGlobeProps> = ({ variant = 'default'
       // 1. Draw Globe Silhouette Ring (Glass-like thin contour)
       ctx.beginPath();
       ctx.arc(centerX, centerY, baseRadius, 0, Math.PI * 2);
-      ctx.strokeStyle = variant === 'vivid' ? 'rgba(255, 107, 158, 0.12)' : 'rgba(233, 155, 169, 0.15)';
+      ctx.strokeStyle = variant === 'vivid' ? 'rgba(81, 48, 0, 0.15)' : 'rgba(81, 48, 0, 0.15)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
@@ -219,16 +219,16 @@ const InteractiveGlobe: React.FC<InteractiveGlobeProps> = ({ variant = 'default'
         let rC = 200, gC = 184, bC = 160; // Default muted sand
 
         if (variant === 'vivid') {
-          rC = 185; gC = 95; bC = 61; // Terracotta vivid
+          rC = 169; gC = 142; bC = 109; // Taupe #A98E6D
           alpha = pt.isLand ? (0.42 + wave * 0.15) : 0.08;
         }
 
         // Highlight regions (Morocco / Senegal)
         if (pt.isMorocco || pt.isSenegal) {
           if (variant === 'vivid') {
-            rC = 217; gC = 168; bC = 118; // Warm bronze/gold
+            rC = 81; gC = 48; bC = 0; // Marron #513000
           } else {
-            rC = 180; gC = 134; bC = 79; // #B4864F
+            rC = 169; gC = 142; bC = 109; // #A98E6D
           }
           radius = 3.5;
           alpha = 0.8 + wave * 0.15;
@@ -244,7 +244,7 @@ const InteractiveGlobe: React.FC<InteractiveGlobeProps> = ({ variant = 'default'
         if (isFront && hoverRatio > 0) {
           radius += hoverRatio * 3.5;
           alpha = Math.min(1, alpha + hoverRatio * 0.8);
-          rC = 233; gC = 155; bC = 169; // Highlight color
+          rC = 45; gC = 27; bC = 16; // Brun profond #2D1B10
         }
 
         ctx.beginPath();
@@ -283,9 +283,9 @@ const InteractiveGlobe: React.FC<InteractiveGlobeProps> = ({ variant = 'default'
         const baseAlpha = Math.max(0, 0.6 - (p.rowOffset / 80));
         let alpha = baseAlpha * (0.3 + wave * 0.7);
 
-        const rC = variant === 'vivid' ? 185 : 200;
-        const gC = variant === 'vivid' ? 95 : 184;
-        const bC = variant === 'vivid' ? 61 : 160;
+        const rC = variant === 'vivid' ? 169 : 200;
+        const gC = variant === 'vivid' ? 142 : 184;
+        const bC = variant === 'vivid' ? 109 : 160;
 
         if (hoverRatio > 0) {
           radius += hoverRatio * (extraGap * 0.4);

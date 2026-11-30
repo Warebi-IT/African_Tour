@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,28 +6,28 @@
 
 :root {
   /* Colors - African Tour palette (derived from the logo) */
-  --color-concrete-canvas: #FAF7F1; /* Ivoire — main background */
-  --color-cream-card: #FAF7F1;      /* Ivoire — cards / light text-on-dark */
-  --color-ink: #4A301F;             /* Brand Brown — primary text/UI, replaces black */
-  --color-espresso: #21150F;        /* Espresso — footer, deep contrast, overlays */
+  --color-concrete-canvas: #F6F1E8; /* Crème voyage — fond principal (60%) */
+  --color-cream-card: #F6F1E8;      /* Crème voyage — cartes, texte sur fond sombre */
+  --color-ink: #2D1B10;             /* Brun profond — texte, contrastes */
+  --color-espresso: #2D1B10;        /* Brun profond — footer, supports premium */
   --color-pure-black: #000000;
   --color-paper-white: #ffffff;
-  --color-citra-orange: #B95F3D;    /* Terracotta — primary accent / CTA */
-  --color-ion-violet: #B4864F;      /* Bronze / Doré chaud — secondary accent, hover, borders */
-  --color-hazard-yellow: #E6D5BB;   /* Beige sable — soft background accent */
+  --color-citra-orange: #513000;    /* Marron African Tour — couleur principale (30%) */
+  --color-ion-violet: #A98E6D;      /* Taupe — accents, détails */
+  --color-hazard-yellow: #D9C6A5;   /* Sable — accents doux (10%) */
 
   /* Warm tint variables (replace the old rainbow pastel set) */
-  --color-pastel-sand: #E6D5BB;
-  --color-pastel-sage: #EFE3CC;
-  --color-pastel-rose: #E3B6A4;
-  --color-pastel-peach: #D9A876;
-  --color-pastel-lime: #F1E6D2;
+  --color-pastel-sand: #D9C6A5;
+  --color-pastel-sage: #E9DFCB;
+  --color-pastel-rose: #D9C6A5;
+  --color-pastel-peach: #A98E6D;
+  --color-pastel-lime: #EFE8DA;
 
   /* Typography — Font Families */
-  --font-sans-serif: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-pp-neue-corp-compact: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-dm-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-caveat: 'Caveat', cursive;
+  --font-sans-serif: 'Roboto Condensed', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif;
+  --font-pp-neue-corp-compact: 'Roboto Condensed', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif;
+  --font-dm-sans: 'Roboto Condensed', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif;
+  --font-caveat: 'Roboto Condensed', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif; /* plus de police manuscrite (charte) */
 
   /* Typography — Scale */
   --text-caption: 12px;
@@ -92,39 +92,39 @@
   --radius-full-2: 800px;
 
   /* Named Radii */
-  --radius-tags: 20px;
-  --radius-cards: 40px;
+  --radius-tags: 8px;
+  --radius-cards: 16px;
   --radius-pills: 800px;
   --radius-inputs: 100px;
-  --radius-buttons: 40px;
+  --radius-buttons: 999px;
 
   /* Surfaces */
-  --surface-concrete-canvas: #FAF7F1;
-  --surface-cream-card: #FAF7F1;
-  --surface-citra-surface: #B95F3D;
-  --surface-ion-surface: #B4864F;
+  --surface-concrete-canvas: #F6F1E8;
+  --surface-cream-card: #F6F1E8;
+  --surface-citra-surface: #513000;
+  --surface-ion-surface: #A98E6D;
 
   /* Shadcn compatibility mappings — African Tour palette */
-  --background: 40 45% 96%; /* Ivoire #FAF7F1 */
-  --foreground: 24 41% 21%; /* Brand Brown #4A301F */
-  --card: 40 45% 96%;
-  --card-foreground: 24 41% 21%;
-  --popover: 40 45% 96%;
-  --popover-foreground: 24 41% 21%;
-  --primary: 16 50% 48%; /* Terracotta #B95F3D */
+  --background: 39 44% 94%; /* Crème #F6F1E8 */
+  --foreground: 23 48% 12%; /* Brun profond #2D1B10 */
+  --card: 39 44% 94%;
+  --card-foreground: 23 48% 12%;
+  --popover: 39 44% 94%;
+  --popover-foreground: 23 48% 12%;
+  --primary: 36 100% 16%; /* Marron #513000 */
   --primary-foreground: 0 0% 100%;
-  --secondary: 36 46% 82%; /* Beige sable #E6D5BB */
-  --secondary-foreground: 24 41% 21%;
-  --muted: 36 40% 90%;
-  --muted-foreground: 24 25% 38%;
-  --accent: 16 50% 48%;
+  --secondary: 38 41% 75%; /* Sable #D9C6A5 */
+  --secondary-foreground: 23 48% 12%;
+  --muted: 39 35% 90%;
+  --muted-foreground: 28 25% 35%;
+  --accent: 36 100% 16%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 70% 45%;
-  --destructive-foreground: 40 45% 96%;
-  --border: 30 22% 86%;
-  --input: 30 22% 86%;
-  --ring: 16 50% 48%;
-  --radius: 40px;
+  --destructive-foreground: 39 44% 94%;
+  --border: 38 30% 84%;
+  --input: 38 30% 84%;
+  --ring: 36 100% 16%;
+  --radius: 12px;
 }
 
 @layer base {
@@ -137,11 +137,24 @@
     background-color: var(--color-concrete-canvas);
   }
 
+  /* Titres : Roboto Condensed Bold, capitales, interlignage compact */
   h1, h2, h3, h4, h5 {
     font-family: var(--font-pp-neue-corp-compact);
-    font-weight: 600;
-    line-height: 1.05;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.02;
     letter-spacing: 0;
+  }
+
+  /* Pas d'italique décoratif : esthétique sobre et éditoriale */
+  .italic, em { font-style: normal; }
+
+  /* CTA principaux : Bold / Capitales */
+  a.bg-citra-orange, button.bg-citra-orange,
+  a.bg-primary, button.bg-primary {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
   }
 }
 

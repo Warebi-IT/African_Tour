@@ -38,7 +38,7 @@ const Destinations = () => {
 
         {/* Hero Content */}
         <div className="relative z-20 text-center max-w-3xl mx-auto">
-          <p className="font-dm-sans text-sm uppercase tracking-wider text-[#D9A876] font-bold mb-3 drop-shadow-md">
+          <p className="font-dm-sans text-sm uppercase tracking-wider text-[#D9C6A5] font-bold mb-3 drop-shadow-md">
             PROCHAINES AVENTURES
           </p>
           <h1 className="font-pp-neue-corp-compact text-5xl md:text-7xl font-semibold text-white tracking-tight mb-4 drop-shadow-lg">
@@ -62,15 +62,15 @@ const Destinations = () => {
             const cardBg = bgColors[idx % bgColors.length];
             
             // Dynamic color logic for trip status
-            let tagColors = "bg-amber-400 text-ink shadow-sm"; // Default
+            let tagColors = "bg-hazard-yellow text-ink shadow-sm"; // Default
             if (d.tag) {
               const t = d.tag.toLowerCase();
               if (t.includes("complet") || t.includes("fermé") || t.includes("clôturé") || t.includes("cloture")) {
-                tagColors = "bg-rose-500 text-white shadow-sm";
+                tagColors = "bg-ink text-white shadow-sm";
               } else if (t.includes("non disponible") || t.includes("bientôt") || t.includes("fermeture")) {
-                tagColors = "bg-gray-200 text-ink shadow-sm";
+                tagColors = "bg-white text-ink shadow-sm";
               } else if (t.includes("disponible") || t.includes("ouvert")) {
-                tagColors = "bg-emerald-500 text-white shadow-sm";
+                tagColors = "bg-citra-orange text-white shadow-sm";
               }
             }
 

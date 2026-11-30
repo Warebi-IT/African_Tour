@@ -155,10 +155,10 @@ const AboutConcept = () => {
 
       {/* 4. SECTION SOLIDAIRE */}
       <div className="relative w-full py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#4A301F] to-[#21150F] z-0"></div>
-        <div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] bg-[#B95F3D] rounded-full mix-blend-overlay filter blur-[120px] opacity-40 animate-float-slow"></div>
-        <div className="absolute bottom-[-20%] right-[-10%] w-[80%] h-[80%] bg-[#B4864F] rounded-full mix-blend-overlay filter blur-[150px] opacity-40 animate-float-slow" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute top-[30%] left-[40%] w-[50%] h-[50%] bg-[#E6D5BB] rounded-full mix-blend-overlay filter blur-[100px] opacity-20 animate-float-slow" style={{ animationDelay: '4s' }}></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#513000] to-[#2D1B10] z-0"></div>
+        <div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] bg-[#A98E6D] rounded-full mix-blend-overlay filter blur-[120px] opacity-40 animate-float-slow"></div>
+        <div className="absolute bottom-[-20%] right-[-10%] w-[80%] h-[80%] bg-[#A98E6D] rounded-full mix-blend-overlay filter blur-[150px] opacity-40 animate-float-slow" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute top-[30%] left-[40%] w-[50%] h-[50%] bg-[#D9C6A5] rounded-full mix-blend-overlay filter blur-[100px] opacity-20 animate-float-slow" style={{ animationDelay: '4s' }}></div>
 
         <div className="absolute inset-0 opacity-70 pointer-events-none z-0">
            <AnimatedImpact />
@@ -169,7 +169,7 @@ const AboutConcept = () => {
             <div className="relative">
               <div className="absolute -inset-10 bg-gradient-to-r from-espresso/40 to-transparent blur-2xl -z-10 rounded-full"></div>
 
-              <p className="font-dm-sans text-sm uppercase tracking-widest text-[#E6D5BB] font-black mb-4 flex items-center gap-2 drop-shadow-md">
+              <p className="font-dm-sans text-sm uppercase tracking-widest text-[#D9C6A5] font-black mb-4 flex items-center gap-2 drop-shadow-md">
                 <HeartHandshake size={16} />
                 UN PILIER DE L'EXPÉRIENCE
               </p>
