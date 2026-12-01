@@ -22,6 +22,26 @@ const LoginForm = ({ isBootstrap, onLogin, onBootstrap }: LoginFormProps) => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
+  const [forgotMode, setForgotMode] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  const handleReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError("");
+    const email = username.trim().toLowerCase();
+    if (!email.includes("@")) {
+      setAuthError("Saisissez l'adresse email associée à votre compte.");
+      return;
+    }
+    setSending(true);
+    await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/set-password`,
+    });
+    setSending(false);
+    // Message neutre : ne révèle pas si le compte existe
+    setResetSent(true);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,6 +63,54 @@ const LoginForm = ({ isBootstrap, onLogin, onBootstrap }: LoginFormProps) => {
             Aucun admin n'existe. Créez le premier compte.
           </p>
         )}
+        {forgotMode ? (
+          resetSent ? (
+            <div className="space-y-4 text-center">
+              <p className="text-sm text-foreground">
+                Si un compte existe pour cette adresse, un email de réinitialisation vient d'être envoyé.
+              </p>
+              <button
+                type="button"
+                onClick={() => { setForgotMode(false); setResetSent(false); }}
+                className="text-sm text-primary underline"
+              >
+                Retour à la connexion
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleReset} className="space-y-4">
+              <p className="text-xs text-muted-foreground">
+                Saisissez l'email de votre compte, nous vous enverrons un lien pour choisir un nouveau mot de passe.
+              </p>
+              <div>
+                <label className="text-xs font-medium text-foreground mb-1 block">Email</label>
+                <Input
+                  type="email"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="email@exemple.com"
+                  autoComplete="email"
+                  required
+                />
+              </div>
+              {authError && <p className="text-sm text-destructive">{authError}</p>}
+              <Button
+                type="submit"
+                disabled={sending}
+                className="w-full rounded-full bg-primary text-primary-foreground"
+              >
+                {sending ? "Envoi..." : "Envoyer le lien"}
+              </Button>
+              <button
+                type="button"
+                onClick={() => { setForgotMode(false); setAuthError(""); }}
+                className="block w-full text-center text-sm text-muted-foreground underline"
+              >
+                Retour à la connexion
+              </button>
+            </form>
+          )
+        ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="text-xs font-medium text-foreground mb-1 block">Identifiant</label>
@@ -70,7 +138,17 @@ const LoginForm = ({ isBootstrap, onLogin, onBootstrap }: LoginFormProps) => {
           <Button type="submit" className="w-full rounded-full bg-primary text-primary-foreground">
             {isBootstrap ? "Créer le compte admin" : "Se connecter"}
           </Button>
+          {!isBootstrap && (
+            <button
+              type="button"
+              onClick={() => { setForgotMode(true); setAuthError(""); }}
+              className="block w-full text-center text-sm text-muted-foreground underline"
+            >
+              Mot de passe oublié ?
+            </button>
+          )}
         </form>
+        )}
       </div>
     </div>
   );
