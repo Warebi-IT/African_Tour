@@ -17,7 +17,8 @@ import MfaSetup from "./pages/MfaSetup.tsx";
 import MfaVerify from "./pages/MfaVerify.tsx";
 import SetPassword from "./pages/SetPassword.tsx";
 import NotFound from "./pages/NotFound.tsx";
-import Avis from "./pages/Avis.tsx";
+// Page « Avis » masquée (réactiver : décommenter l'import et la route /avis)
+// import Avis from "./pages/Avis.tsx";
 import MentionsLegales from "./pages/MentionsLegales.tsx";
 import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite.tsx";
 import CGV from "./pages/CGV.tsx";
@@ -56,7 +57,7 @@ const App = () => (
               <Route path="/voyages/:id" element={<VoyageDetail />} />
               <Route path="/galerie" element={<Gallery />} />
               <Route path="/concept" element={<Concept />} />
-              <Route path="/avis" element={<Avis />} />
+              {/* <Route path="/avis" element={<Avis />} /> */}
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/gestion-african-tour" element={<Admin />} />
               <Route path="/mfa-setup" element={<MfaSetup />} />

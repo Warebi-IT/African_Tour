@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Voyages", to: "/voyages", icon: Compass },
   { label: "Concept", to: "/concept", icon: Sparkles },
   { label: "Galerie", to: "/galerie", icon: Camera },
-  { label: "Avis", to: "/avis", icon: Star },
+  // { label: "Avis", to: "/avis", icon: Star }, // page Avis masquée
   { label: "Contact", to: "/contact", icon: Mail },
 ];
 
@@ -24,12 +24,12 @@ const Navbar = () => {
           to="/"
           className="flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2 rounded-full shadow-lg hover:shadow-xl transition-all group"
         >
-          <AnimatedLogo className="h-8 w-8" />
-          <div className="flex items-baseline gap-1.5">
+          <AnimatedLogo className="h-20 w-20 -my-6 -ml-4 -mr-[28px]" />
+          <div className="flex items-baseline gap-0">
  <span className="font-pp-neue-corp-compact text-xl font-semibold tracking-tight text-ink leading-none group-hover:text-citra-orange transition-colors">
               African
             </span>
- <span className="font-pp-neue-corp-compact text-xl italic font-medium tracking-tight text-citra-orange leading-none">
+ <span className="font-pp-neue-corp-compact text-xl not-italic font-medium tracking-tight text-citra-orange leading-none">
               Tour
             </span>
           </div>
@@ -37,7 +37,7 @@ const Navbar = () => {
       </div>
 
       {/* 2. Center: Isolated Nav Links */}
-      <div className="hidden md:flex pointer-events-auto bg-white/95 backdrop-blur-md px-8 py-3 rounded-full shadow-lg">
+      <div className="hidden xl:flex pointer-events-auto bg-white/95 backdrop-blur-md px-8 py-3 rounded-full shadow-lg">
         <ul className="flex items-center gap-8">
           {navLinks.map((l) => (
             <li key={l.to}>
@@ -64,7 +64,7 @@ const Navbar = () => {
       <div className="flex items-center gap-3 pointer-events-auto">
         
         {/* Social Links (Desktop) */}
-        <div className="hidden md:flex items-center gap-2 mr-2 bg-white/95 backdrop-blur-md px-3 py-2 rounded-full shadow-lg">
+        <div className="hidden xl:flex items-center gap-2 mr-2 bg-white/95 backdrop-blur-md px-3 py-2 rounded-full shadow-lg">
           <a
             href="https://www.instagram.com/africantour.voyages/"
             target="_blank"
@@ -89,7 +89,7 @@ const Navbar = () => {
         
         <Link
           to="/contact"
-          className="hidden md:inline-flex items-center justify-center gap-2 bg-ink text-white px-6 py-3 rounded-full text-sm font-dm-sans font-bold shadow-lg transition-transform hover:scale-105"
+          className="hidden xl:inline-flex items-center justify-center gap-2 bg-ink text-white px-6 py-3 rounded-full text-sm font-dm-sans font-bold shadow-lg transition-transform hover:scale-105"
         >
           <CalendarPlus size={14} strokeWidth={2} />
           Réserver
@@ -98,7 +98,7 @@ const Navbar = () => {
         {/* Mobile toggle (shown only on small screens) */}
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden flex items-center justify-center bg-white text-ink h-12 w-12 rounded-full shadow-lg hover:bg-zinc-100 transition-colors"
+          className="xl:hidden flex items-center justify-center bg-white text-ink h-12 w-12 rounded-full shadow-lg hover:bg-zinc-100 transition-colors"
           aria-label="Menu"
         >
           {open ? <X size={20} /> : <Menu size={20} />}
@@ -108,7 +108,7 @@ const Navbar = () => {
 
       {/* Mobile menu dropdown */}
       {open && (
-        <div className="absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-xl shadow-2xl rounded-2xl p-6 pointer-events-auto border border-ink/5 md:hidden">
+        <div className="absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-xl shadow-2xl rounded-2xl p-6 pointer-events-auto border border-ink/5 xl:hidden">
           <ul className="flex flex-col gap-4">
             {navLinks.map((l) => (
                <li key={l.to}>
