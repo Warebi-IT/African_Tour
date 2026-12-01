@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import logo from "@/assets/logo.png";
 
 const SetPassword = () => {
@@ -14,6 +15,10 @@ const SetPassword = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [needsMfa, setNeedsMfa] = useState(false);
+  const [factorId, setFactorId] = useState<string | null>(null);
+  const [code, setCode] = useState("");
+  const [verifying, setVerifying] = useState(false);
 
   useEffect(() => {
     // onAuthStateChange fires when the client processes the invitation hash fragment
@@ -30,6 +35,38 @@ const SetPassword = () => {
 
     return () => subscription.unsubscribe();
   }, []);
+
+  // Si le compte a Google Authenticator, Supabase exige une session AAL2
+  // pour changer le mot de passe : on demande d'abord le code à 6 chiffres.
+  useEffect(() => {
+    if (!hasSession) return;
+    const checkMfa = async () => {
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2") {
+        const { data: factors } = await supabase.auth.mfa.listFactors();
+        const totp = factors?.totp?.find((f) => f.status === "verified");
+        if (totp) {
+          setFactorId(totp.id);
+          setNeedsMfa(true);
+        }
+      }
+    };
+    checkMfa();
+  }, [hasSession]);
+
+  const handleVerifyMfa = async () => {
+    if (!factorId || code.length !== 6) return;
+    setVerifying(true);
+    setError("");
+    const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
+    setVerifying(false);
+    if (error) {
+      setError("Code invalide, réessayez");
+      setCode("");
+      return;
+    }
+    setNeedsMfa(false);
+  };
 
   useEffect(() => {
     if (!success) return;
@@ -90,6 +127,30 @@ const SetPassword = () => {
           <p className="text-sm text-center text-foreground">
             Mot de passe défini. Redirection vers l'administration...
           </p>
+        ) : needsMfa ? (
+          <div className="space-y-4 text-center">
+            <p className="text-sm text-foreground">
+              Saisissez le code à 6 chiffres de Google Authenticator pour continuer.
+            </p>
+            <div className="flex justify-center">
+              <InputOTP maxLength={6} value={code} onChange={setCode}>
+                <InputOTPGroup>
+                  {[0, 1, 2, 3, 4, 5].map((i) => (
+                    <InputOTPSlot key={i} index={i} />
+                  ))}
+                </InputOTPGroup>
+              </InputOTP>
+            </div>
+            {error && <p className="text-sm text-destructive">{error}</p>}
+            <Button
+              type="button"
+              onClick={handleVerifyMfa}
+              disabled={verifying || code.length !== 6}
+              className="w-full rounded-full bg-primary text-primary-foreground"
+            >
+              {verifying ? "Vérification..." : "Vérifier"}
+            </Button>
+          </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
