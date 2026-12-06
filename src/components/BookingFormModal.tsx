@@ -47,9 +47,6 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
     email.trim() !== "" &&
     telephone.trim() !== "" &&
     disponibilite &&
-    allergies.trim() !== "" && 
-    engagement !== "" &&
-    assurance !== "" &&
     acceptedTerms;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -142,8 +139,8 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
                 placeholder="+33 6 00 00 00 00" 
                 value={telephone} 
                 onChange={(e) => setTelephone(e.target.value)} 
-                className="bg-white/60 border-ink/10 h-12 rounded-xl focus-visible:ring-citra-orange w-full" 
-                required 
+                className="bg-white/60 border-ink/10 h-12 rounded-xl focus-visible:ring-citra-orange w-full"
+                required
               />
             </div>
 
@@ -165,19 +162,18 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
 
             {/* Allergies */}
             <div className="space-y-4">
-              <h3 className="font-dm-sans font-bold text-lg text-ink">Des allergies/maladies à signaler *</h3>
+              <h3 className="font-dm-sans font-bold text-lg text-ink">Des allergies/maladies à signaler</h3>
               <Input 
-                placeholder="Si aucune, écrire 'Aucune'" 
+                placeholder="Facultatif" 
                 value={allergies} 
                 onChange={(e) => setAllergies(e.target.value)} 
                 className="bg-white/60 border-ink/10 h-12 rounded-xl focus-visible:ring-citra-orange w-full" 
-                required 
               />
             </div>
 
             {/* Engagement */}
             <div className="space-y-4">
-              <h3 className="font-dm-sans font-bold text-lg text-ink">Tu t'engages à participer au voyage *</h3>
+              <h3 className="font-dm-sans font-bold text-lg text-ink">Tu t'engages à participer au voyage</h3>
               <RadioGroup 
                 value={engagement} 
                 onValueChange={(val: any) => setEngagement(val)}
@@ -196,7 +192,7 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
 
             {/* Assurance */}
             <div className="space-y-4">
-              <h3 className="font-dm-sans font-bold text-lg text-ink">As-tu une assurance voyage personnelle? (il est recommandé d'en avoir une) *</h3>
+              <h3 className="font-dm-sans font-bold text-lg text-ink">As-tu une assurance voyage personnelle? (il est recommandé d'en avoir une)</h3>
               <RadioGroup 
                 value={assurance} 
                 onValueChange={(val: any) => setAssurance(val)}
@@ -233,74 +229,69 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
  <h2 className="font-pp-neue-corp-compact text-2xl font-semibold text-ink tracking-tight">Conditions Générales</h2>
               
               <div className="bg-white/60 p-6 rounded-2xl border border-ink/10 h-64 overflow-y-auto text-sm font-dm-sans text-ink/80 leading-relaxed space-y-4 shadow-inner">
-                <h4 className="font-bold text-ink uppercase">Conditions de participation au programme Goldie’s Travel</h4>
-                
-                <h5 className="font-bold text-ink">1. Procédures de paiement et modalités de remboursement</h5>
+                <h4 className="font-bold text-ink uppercase">Conditions générales de participation aux voyages</h4>
+
+                <p>La participante ou le participant reconnaît avoir pris connaissance de l’intégralité des présentes conditions de participation avant tout paiement et déclare les accepter, sous réserve des dispositions légales applicables. Le paiement d’un acompte ou de la totalité du montant dû vaut acceptation des présentes conditions.</p>
+
+                <h5 className="font-bold text-ink">1. Procédures de paiement et de remboursement</h5>
                 <p><strong>1.1 Modalités de paiement et de participation</strong><br/>
-                En s’inscrivant au programme proposé par Goldie’s Travel, la participante reconnaît avoir lu et accepté l’ensemble des conditions relatives aux modalités de paiement et de remboursement des activités proposées.<br/>
-                Le paiement du séjour s’effectue via les plateformes Paypal et Revolut.<br/>
-                Lors de l’inscription, un acompte de 30 % du montant total du séjour est demandé afin de confirmer la participation. Cet acompte est non remboursable, sauf en cas d’annulation du voyage par l’organisation.<br/>
-                Pendant la période d’inscription, les paiements peuvent être placés en attente pendant la phase de sélection et de confirmation des participantes. Une fois le nombre minimum de participantes atteint, le paiement sera validé et transféré sur le compte de l’entreprise.<br/>
-                Les participantes seront régulièrement informées de l’évolution du nombre d’inscriptions et de la confirmation du départ.<br/>
-                Si le nombre minimum de participantes n’est pas atteint, les sommes versées seront intégralement remboursées.<br/>
-                Une fois le voyage confirmé et les réservations effectuées (billets d’avion, hébergements ou activités), aucun remboursement ne pourra être effectué en cas de désistement.</p>
+                Le paiement s’effectue selon les moyens communiqués officiellement par African Tour. Les modalités, les échéances éventuelles et les coordonnées nécessaires sont transmises avant toute transaction.<br/>
+                Le départ peut être conditionné à l’atteinte d’un nombre minimal de participantes et participants, si ce seuil est prévu pour le voyage. Le seuil et la date limite de confirmation sont communiqués avant l’inscription.<br/>
+                Si le voyage est annulé parce que le nombre minimal requis n’est pas atteint, les sommes versées sont remboursées selon les modalités annoncées et les dispositions légales applicables.<br/>
+                En cas de paiement fractionné, les échéances et leurs dates limites sont communiquées au moment de l’inscription.</p>
 
-                <p><strong>1.2 Modalités de remboursement</strong><br/>
-                Le remboursement n’est possible que pendant la période d’attente, c’est-à-dire avant la confirmation officielle du voyage.<br/>
-                Une fois le voyage confirmé et les réservations engagées par l’organisation, aucun remboursement ne pourra être accordé, même en cas de désistement personnel.<br/>
-                Il est donc de la responsabilité de chaque participante de s’assurer de sa disponibilité et de sa capacité à participer au voyage avant d’effectuer son inscription.</p>
+                <p><strong>1.2 Modalités de remboursement et de désistement</strong><br/>
+                Toute demande d’annulation ou de désistement à l’initiative de la participante ou du participant doit être adressée par écrit à African Tour. Les conditions applicables sont celles prévues dans les présentes conditions et dans les informations communiquées avant l’inscription.<br/>
+                En cas d’annulation du voyage à l’initiative d’African Tour, quelle qu’en soit la raison, toutes les sommes versées au titre du voyage seront intégralement remboursées, y compris l’acompte. Le remboursement sera effectué selon les modalités et dans le délai applicables, conformément aux dispositions légales en vigueur.<br/>
+                En cas de désistement personnel, les conditions relatives à l’acompte prévues à l’article 1.3 s’appliquent, sous réserve des dispositions légales impératives. Chaque personne doit vérifier sa disponibilité et la validité de ses documents de voyage avant de s’inscrire. Il est recommandé de souscrire une assurance couvrant notamment l’annulation, les frais médicaux et le rapatriement.</p>
 
-                <p><strong>1.3 Utilisation des données personnelles</strong><br/>
-                La participante accepte que certaines données personnelles (état civil, numéro de passeport ou autres informations nécessaires) soient utilisées par les coordinatrices de Goldie’s Travel dans le cadre de l’organisation du séjour.<br/>
-                Ces données pourront être utilisées uniquement pour les besoins liés aux réservations, aux activités et à la gestion logistique du voyage.</p>
+                <p><strong>1.3 Conditions relatives à l’acompte</strong><br/>
+                Un acompte est demandé lors de l’inscription afin de confirmer la participation et de permettre le lancement des démarches d’organisation et de réservation.<br/>
+                En cas de désistement à l’initiative de la participante ou du participant, l’acompte versé n’est pas remboursable, sous réserve des dispositions légales impératives applicables.<br/>
+                La participante ou le participant reconnaît avoir été informé de cette condition avant le versement de l’acompte.</p>
+
+                <p><strong>1.4 Utilisation des données personnelles</strong><br/>
+                Les données personnelles collectées, notamment les coordonnées et les informations d’identité nécessaires, sont utilisées pour organiser le séjour, effectuer les réservations et communiquer avec les personnes inscrites.<br/>
+                Ces données sont traitées conformément à la réglementation applicable en matière de protection des données personnelles.</p>
 
                 <h5 className="font-bold text-ink">2. Éthique, savoir-vivre et responsabilité personnelle</h5>
-                <p><strong>2.1 Responsabilité et encadrement de l’organisation</strong><br/>
-                Goldie’s Travel organise et encadre certaines activités prévues dans le programme du voyage.<br/>
-                Cependant, l’organisation ne peut être tenue responsable des incidents survenant en dehors des activités encadrées ou en dehors des horaires d’encadrement.<br/>
-                L’encadrement est assuré de 8h00 à 19h00. Tout événement se produisant en dehors de ces horaires relève de la responsabilité personnelle des participantes.<br/>
-                L’agence ne pourra pas être tenue responsable en cas de : vol, perte d’objets personnels, incidents ne relevant pas directement de son organisation.</p>
+                <p><strong>2.1 Prestations, encadrement et organisation</strong><br/>
+                African Tour fournit les prestations explicitement mentionnées dans le programme officiel communiqué avant le départ, notamment les hébergements, transports organisés, activités et excursions incluses.<br/>
+                Toute prestation non incluse dans le programme, notamment pendant les temps libres, relève de l’initiative de la personne concernée, sous réserve des obligations légales applicables.<br/>
+                Les horaires d’encadrement et les modalités d’accompagnement sont communiqués avant le départ. African Tour peut adapter le programme pour des raisons logistiques, météorologiques, de sécurité ou indépendantes de sa volonté, en veillant autant que possible à préserver l’esprit général du séjour et à informer les personnes inscrites des changements significatifs.<br/>
+                Les prestations des partenaires locaux restent soumises à leurs conditions propres, sans préjudice des obligations légales d’African Tour. Il est recommandé de souscrire une assurance adaptée, notamment pour les frais médicaux, le rapatriement et l’annulation.</p>
 
-                <p><strong>2.2 Assurance et frais médicaux</strong><br/>
-                Si l’assurance n’est pas incluse dans le package ou que les participantes n’ont pas d’assurance personnelle. Elles sont entièrement responsables de leurs frais médicaux en cas d’accident, de maladie ou de tout autre incident survenant avant, pendant ou après le séjour.<br/>
-                Goldie’s Travel ne fournit pas d’assurance médicale dans le cadre du voyage (sauf si il est inclus dans le package) et ne pourra en aucun cas avancer ou prendre en charge les frais médicaux ou hospitaliers.<br/>
-                Il appartient donc à chaque participante de souscrire une assurance voyage ou santé adaptée si elle le souhaite avant le départ.</p>
+                <p><strong>2.2 Cohabitation et savoir-vivre</strong><br/>
+                Chaque participante ou participant s’engage à respecter les autres membres du groupe, les organisateurs, les prestataires et les personnes rencontrées durant le séjour.<br/>
+                Lorsque le partage d’un logement, d’une chambre ou d’espaces communs est prévu, chacun s’engage à faire preuve de respect, de tolérance et de savoir-vivre.<br/>
+                Tout comportement violent, menaçant, harcelant ou discriminatoire pourra entraîner des mesures adaptées, pouvant aller jusqu’à l’exclusion du séjour dans les conditions permises par la loi.</p>
 
-                <p><strong>2.3 Cohabitation et savoir-vivre</strong><br/>
-                Les participantes acceptent de vivre en communauté pendant la durée du séjour, ce qui peut inclure le partage d’un logement, d’une chambre ou d’espaces communs.<br/>
-                Chaque participante s’engage à adopter un comportement respectueux envers : les autres participantes, les organisatrices, les intervenants, les communautés locales.<br/>
-                Tout comportement raciste, discriminatoire, violent, ou contraire à la loi pourra entraîner des mesures disciplinaires ou des poursuites judiciaires.</p>
+                <p><strong>2.3 Responsabilité personnelle et signalement</strong><br/>
+                Chaque personne demeure responsable de ses effets personnels et doit prendre les précautions nécessaires pour protéger ses documents et objets de valeur.<br/>
+                Tout incident, comportement inapproprié ou situation susceptible de compromettre la sécurité d’une personne doit être signalé dans les meilleurs délais à l’équipe d’encadrement.</p>
 
-                <p><strong>2.4 Responsabilité personnelle et effets personnels</strong><br/>
-                Chaque participante est responsable de la surveillance et de la sécurité de ses effets personnels. Goldie’s Travel ne pourra être tenu responsable en cas de perte, vol ou détérioration d’objets personnels. Toute activité suspecte ou tout incident devra être signalé à l’organisation.</p>
+                <p><strong>2.4 Respect des communautés locales</strong><br/>
+                Les voyages African Tour reposent sur la découverte, la rencontre et le respect des populations locales. Chaque personne s’engage à respecter les coutumes, traditions, lieux de vie et sensibilités des communautés rencontrées, dans un esprit d’écoute et de respect mutuel.</p>
 
-                <p><strong>2.5 Respect des communautés locales</strong><br/>
-                Les participantes s’engagent à adopter un comportement respectueux envers les communautés locales, leur environnement et leur culture.<br/>
-                Tout comportement stigmatisant, irrespectueux ou offensant envers les populations locales est strictement interdit.</p>
+                <p><strong>2.5 Utilisation des outils numériques et droit à l’image</strong><br/>
+                Aucune photographie, vidéo ou publication permettant d’identifier une personne ne doit être réalisée ou diffusée sans son accord lorsque celui-ci est requis.<br/>
+                Toute utilisation de photographies ou de vidéos par African Tour à des fins de communication fait l’objet d’une information et, lorsque nécessaire, d’un consentement distinct.</p>
 
-                <p><strong>2.6 Utilisation des outils numériques et droit à l’image</strong><br/>
-                Les participantes s’engagent à ne pas diffuser de photos, vidéos ou contenus numériques impliquant d’autres participantes, organisatrices ou intervenants sans leur consentement préalable. Cette règle s’applique pendant et après le voyage.</p>
+                <p><strong>2.6 Participation aux actions solidaires</strong><br/>
+                Certains voyages peuvent comprendre des actions solidaires organisées avec des associations ou partenaires locaux. Les participantes et participants s’engagent à respecter les personnes, les consignes et les objectifs des structures partenaires, ainsi que la dignité et la vie privée des bénéficiaires.<br/>
+                Les actions sont définies en coordination avec les partenaires locaux, en tenant compte de leurs besoins et de leurs possibilités. Toute contribution financière destinée à une association ou à un partenaire est présentée de manière transparente, notamment lorsqu’elle est incluse dans le prix du voyage.</p>
 
-                <p><strong>2.7 Participation aux activités humanitaires</strong><br/>
-                Les participantes s’engagent à respecter les personnes rencontrées dans le cadre des activités humanitaires proposées.<br/>
-                Aucun comportement offensant ou irrespectueux envers les bénéficiaires ou les intervenants ne sera toléré.<br/>
-                Une partie de la participation financière au voyage pourra être reversée aux associations partenaires visitées durant le séjour.</p>
+                <p><strong>2.7 Dégâts matériels et consignes de sécurité</strong><br/>
+                Chaque personne s’engage à respecter les équipements, les lieux d’hébergement, le matériel mis à disposition et les consignes de sécurité. Toute personne responsable d’un dommage causé intentionnellement ou par négligence pourra être tenue d’en répondre conformément aux règles légales applicables.</p>
 
-                <p><strong>2.8 Dégâts matériels et sécurité</strong><br/>
-                Chaque participante est responsable des dommages matériels qu’elle pourrait causer lors des activités proposées.<br/>
-                L’organisation veille à la prévention des risques et à la sécurité générale, mais la responsabilité individuelle reste engagée si les règles ou consignes ne sont pas respectées.</p>
+                <p><strong>2.8 Imprévus et limites du séjour</strong><br/>
+                African Tour organise chaque séjour dans le respect du programme communiqué, des dates prévues et des prestations convenues. Toute prolongation ou réduction personnelle du séjour en dehors des dates officielles doit être organisée et financée par la personne concernée, sauf accord écrit contraire.<br/>
+                En cas de circonstances exceptionnelles, de force majeure ou d’événements indépendants de la volonté des organisateurs, des modifications peuvent être nécessaires. Les conséquences éventuelles sur les prestations et les remboursements sont traitées conformément au contrat et aux dispositions légales applicables.</p>
 
-                <p><strong>2.9 Limites de la formule proposée</strong><br/>
-                La formule proposée par Goldie’s Travel comprend uniquement les prestations mentionnées dans le programme officiel du séjour.<br/>
-                Ne sont pas pris en charge : les dépenses personnelles, les activités non prévues dans le programme, les frais engagés en dehors de la durée de la semaine de séjour, les transports vers ou depuis l’aéroport après la date officielle de fin du programme, les repas pris après 18h.<br/>
-                Si une participante décide de prolonger ou de raccourcir son séjour, elle devra prendre en charge l’ensemble des frais supplémentaires.</p>
-                
-                <h5 className="font-bold text-ink">Autorisation droit à l'image</h5>
-                <p>Conformément aux dispositions relatives au droit à l’image, j’autorise Goldie's Travel et ses prestataires techniques à réaliser des prises de vue photographiques, des vidéos ou des captations numériques lors de l’évènement.<br/>
-                Les images pourront être exploitées et utilisées directement par la structure sous toute forme et tous supports, pour un territoire illimité, sans limitation de durée, intégralement ou par extraits et notamment : presse, livre, supports numérique, exposition, publicité, projection publique, concours, site internet, réseaux sociaux.<br/>
-                Le bénéficiaire de l’autorisation s’interdit expressément de procéder à une exploitation des photographies susceptible de porter atteinte à la vie privée ou à la réputation, et d’utiliser les photographies, vidéos ou captations numériques de la présente, dans tout support ou toute exploitation préjudiciable.<br/>
-                Je reconnais être entièrement rempli de mes droits et je ne pourrai prétendre à aucune rémunération pour l’exploitation des droits visés aux présentes.<br/>
-                Je garantis que ni moi, ni le cas échéant la personne que je représente, n’est lié par un contrat exclusif relatif à l’utilisation de mon image ou de mon nom.</p>
+                <h5 className="font-bold text-ink">3. Dispositions générales</h5>
+                <p>Les présentes conditions définissent le cadre de participation aux voyages organisés par African Tour. Elles complètent les informations figurant dans le programme officiel, le récapitulatif d’inscription et les conditions de vente communiquées avant le paiement.<br/>
+                Si une clause devait être reconnue invalide ou inapplicable, les autres dispositions resteraient applicables dans la mesure permise par la loi.<br/>
+                Le droit applicable et les juridictions compétentes sont déterminés conformément aux règles légales applicables et aux informations contractuelles communiquées par African Tour.</p>
               </div>
 
               <div className="flex items-start space-x-4 bg-citra-orange/10 p-4 rounded-xl border border-citra-orange/20">
@@ -311,7 +302,7 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
                   className="mt-1 w-6 h-6 rounded-md border-citra-orange/40 data-[state=checked]:bg-citra-orange data-[state=checked]:border-citra-orange"
                 />
                 <Label htmlFor="terms" className="text-base font-dm-sans text-ink/90 cursor-pointer font-bold leading-snug">
-                  Je déclare avoir lu, compris et accepté l'ensemble des Conditions de participation au programme Goldie's Travel, ainsi que l'Autorisation de droit à l'image.
+                  Je déclare avoir lu, compris et accepté l'ensemble des Conditions générales de participation aux voyages African Tour.
                 </Label>
               </div>
             </div>
@@ -347,7 +338,7 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
                 disabled={!isValid} 
                 className="w-full sm:w-auto rounded-full bg-citra-orange text-white hover:bg-citra-orange/90 font-dm-sans font-bold shadow-md transition-all h-12 px-8 disabled:opacity-50"
               >
-                {isValid ? "Procéder au paiement" : "Remplissez tous les champs"}
+                {isValid ? "Procéder au paiement" : "Remplissez les champs obligatoires"}
               </Button>
            </div>
         </div>
