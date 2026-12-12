@@ -1,13 +1,23 @@
 import { useState } from "react";
 import { Send, Instagram } from "lucide-react";
 import bgMaroc from "@/assets/dest-maroc.jpg";
+import { submitForm } from "@/lib/submitForm";
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setError("");
+    setSending(true);
+    const fields = Object.fromEntries(new FormData(e.currentTarget));
+    const ok = await submitForm("contact", fields);
+    setSending(false);
+    if (ok) setSubmitted(true);
+    else setError("Votre message n'a pas pu être envoyé. Réessayez dans un instant ou contactez-nous sur Instagram.");
   };
 
   return (
@@ -15,7 +25,7 @@ const Contact = () => {
       {/* Background Image */}
       <div className="absolute inset-0 w-full h-full z-0">
         <img src={bgMaroc} alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-espresso/60" />
+        <div className="absolute inset-0 bg-[rgba(45,27,16,0.72)]" />
       </div>
 
       {/* Form & Text Container */}
@@ -76,6 +86,8 @@ const Contact = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Champ piège anti-robots */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-dm-sans font-bold text-ink mb-2">
@@ -83,6 +95,7 @@ const Contact = () => {
                     </label>
                     <input
                       type="text"
+                      name="prenom"
                       required
                       className="w-full rounded-[16px] border-none bg-gray-100/80 px-5 py-4 text-base font-dm-sans text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-citra-orange/50 transition-all"
                       placeholder="Votre prénom"
@@ -94,6 +107,7 @@ const Contact = () => {
                     </label>
                     <input
                       type="text"
+                      name="nom"
                       required
                       className="w-full rounded-[16px] border-none bg-gray-100/80 px-5 py-4 text-base font-dm-sans text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-citra-orange/50 transition-all"
                       placeholder="Votre nom"
@@ -106,6 +120,7 @@ const Contact = () => {
                   </label>
                   <input
                     type="email"
+                    name="email"
                     required
                     className="w-full rounded-[16px] border-none bg-gray-100/80 px-5 py-4 text-base font-dm-sans text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-citra-orange/50 transition-all"
                     placeholder="votre@email.com"
@@ -116,13 +131,14 @@ const Contact = () => {
                     Destination souhaitée
                   </label>
                   <select
+                    name="destination"
                     required
                     className="w-full rounded-[16px] border-none bg-gray-100/80 px-5 py-4 text-base font-dm-sans text-ink focus:outline-none focus:ring-2 focus:ring-citra-orange/50 transition-all appearance-none cursor-pointer"
                   >
                     <option value="">Choisir une destination</option>
-                    <option value="senegal">Sénégal</option>
-                    <option value="maroc">Maroc</option>
-                    <option value="tanzanie">Tanzanie (bientôt)</option>
+                    <option value="Sénégal">Sénégal</option>
+                    <option value="Maroc">Maroc</option>
+                    <option value="Tanzanie">Tanzanie (bientôt)</option>
                   </select>
                 </div>
                 <div>
@@ -130,17 +146,25 @@ const Contact = () => {
                     Message
                   </label>
                   <textarea
+                    name="message"
+                    maxLength={5000}
                     rows={4}
                     className="w-full rounded-[16px] border-none bg-gray-100/80 px-5 py-4 text-base font-dm-sans text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-citra-orange/50 transition-all resize-none"
                     placeholder="Dites-nous en plus sur votre projet de voyage…"
                   />
                 </div>
+                {error && (
+                  <p role="alert" className="rounded-[16px] bg-white/80 px-4 py-3 font-dm-sans font-bold text-ink">
+                    {error}
+                  </p>
+                )}
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-citra-orange py-4 text-lg font-dm-sans font-bold text-white hover:scale-[1.02] transition-transform shadow-[0_8px_30px_rgba(185,95,61,0.35)] flex items-center justify-center gap-3"
+                  disabled={sending}
+                  className="disabled:opacity-60 w-full rounded-full bg-citra-orange py-4 text-lg font-dm-sans font-bold text-white hover:scale-[1.02] transition-transform shadow-[0_8px_30px_rgba(185,95,61,0.35)] flex items-center justify-center gap-3"
                 >
                   <Send size={20} />
-                  Envoyer
+                  {sending ? "Envoi…" : "Envoyer"}
                 </button>
               </form>
             )}

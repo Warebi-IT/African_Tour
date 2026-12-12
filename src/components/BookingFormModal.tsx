@@ -12,11 +12,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { submitForm } from "@/lib/submitForm";
 
 interface BookingFormModalProps {
   isOpen: boolean;
   onClose: () => void;
   trip: {
+    id: string;
     name: string;
     dates: string;
     price: string | number;
@@ -39,6 +41,16 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
   
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleClose = () => {
+    setDone(false);
+    setError("");
+    onClose();
+  };
+
   // Validation
   const isValid = 
     nom.trim() !== "" &&
@@ -49,22 +61,32 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
     disponibilite &&
     acceptedTerms;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isValid) return;
-
-    // Here we would normally save to database.
-    // For now, redirect to Stripe directly.
-    if (trip.payment_link) {
-      window.open(trip.payment_link, "_blank");
-      onClose(); // Optional: close modal after redirect
-    } else {
-      alert("Ce voyage n'a pas encore de lien de paiement.");
-    }
+    if (!isValid || submitting) return;
+    setError("");
+    setSubmitting(true);
+    const ok = await submitForm("inscription", {
+      source: "voyage",
+      trip_id: trip.id,
+      nom,
+      prenom,
+      email,
+      telephone,
+      age: Number(age),
+      allergies,
+      engagement,
+      assurance,
+      autre,
+    });
+    setSubmitting(false);
+    // Le paiement s'ouvre ensuite par un clic (évite le blocage des fenêtres)
+    if (ok) setDone(true);
+    else setError("Ton inscription n'a pas pu être envoyée. Vérifie les champs et réessaie.");
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent className="max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col bg-concrete-canvas p-0 gap-0 rounded-[24px]">
         
         {/* Header */}
@@ -78,6 +100,28 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
           </DialogDescription>
         </DialogHeader>
 
+        {done ? (
+          <div className="px-6 py-12 text-center space-y-5" role="status">
+            <h3 className="font-pp-neue-corp-compact text-3xl font-semibold text-ink">Inscription enregistrée !</h3>
+            <p className="font-dm-sans text-ink/80">
+              Merci {prenom.trim()}.{" "}
+              {trip.payment_link
+                ? "Il te reste à régler l'acompte (ou la totalité) pour confirmer ta place."
+                : "Notre équipe te recontactera très vite pour le paiement."}
+            </p>
+            <div className="flex justify-center gap-4">
+              <Button type="button" variant="ghost" onClick={handleClose} className="rounded-full font-dm-sans font-bold">
+                Fermer
+              </Button>
+              {trip.payment_link && (
+                <Button asChild className="rounded-full bg-citra-orange text-white hover:bg-citra-orange/90 font-dm-sans font-bold h-12 px-8">
+                  <a href={trip.payment_link} target="_blank" rel="noopener noreferrer">Procéder au paiement</a>
+                </Button>
+              )}
+            </div>
+          </div>
+        ) : (
+        <>
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto px-6 py-8">
           <form id="booking-form" onSubmit={handleSubmit} className="space-y-10 max-w-2xl mx-auto">
@@ -311,17 +355,21 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
                <div className="bg-white/50 backdrop-blur-sm rounded-2xl p-6 mb-8 text-center shadow-sm">
  <h4 className="font-pp-neue-corp-compact font-semibold text-xl mb-2">Les prochaines étapes</h4>
                  <ul className="text-sm font-dm-sans text-ink/80 space-y-2">
-                   <li>1. Remplissez ce formulaire et payez l'acompte (ou la totalité) via Stripe.</li>
+                   <li>1. Remplissez ce formulaire, puis payez l'acompte (ou la totalité) via Stripe.</li>
                    <li>2. Tu seras contactée très bientôt par téléphone !</li>
                    <li>3. Nous t'enverrons les documents de voyage à signer par e-mail.</li>
                    <li>4. Ensuite, tu seras ajoutée au Groupe WhatsApp du Voyage.</li>
                  </ul>
-                 <p className="mt-4 font-bold text-citra-orange">Bienvenue dans l'aventure Goldie's !</p>
+                 <p className="mt-4 font-bold text-citra-orange">Bienvenue dans l'aventure African Tour !</p>
                </div>
             </div>
 
           </form>
         </div>
+
+        {error && (
+          <p role="alert" className="px-6 py-3 bg-white font-dm-sans font-bold text-destructive shrink-0">{error}</p>
+        )}
 
         {/* Footer actions */}
         <div className="p-6 bg-white/80 backdrop-blur-md border-t border-ink/10 shrink-0 flex flex-col sm:flex-row justify-between items-center gap-4">
@@ -329,19 +377,21 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
              Total du voyage : <strong className="text-ink text-lg">{trip.price} €</strong>
            </div>
            <div className="flex gap-4 w-full sm:w-auto">
-              <Button type="button" variant="ghost" onClick={onClose} className="w-full sm:w-auto rounded-full font-dm-sans font-bold">
+              <Button type="button" variant="ghost" onClick={handleClose} className="w-full sm:w-auto rounded-full font-dm-sans font-bold">
                 Annuler
               </Button>
               <Button 
                 type="submit" 
                 form="booking-form"
-                disabled={!isValid} 
+                disabled={!isValid || submitting} 
                 className="w-full sm:w-auto rounded-full bg-citra-orange text-white hover:bg-citra-orange/90 font-dm-sans font-bold shadow-md transition-all h-12 px-8 disabled:opacity-50"
               >
-                {isValid ? "Procéder au paiement" : "Remplissez les champs obligatoires"}
+                {submitting ? "Envoi…" : isValid ? "Valider mon inscription" : "Remplissez les champs obligatoires"}
               </Button>
            </div>
         </div>
+        </>
+        )}
 
       </DialogContent>
     </Dialog>

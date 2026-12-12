@@ -5,6 +5,7 @@ import { MapPin, Clock, Users, ArrowRight } from "lucide-react";
 import destSenegal from "@/assets/dest-senegal.jpg";
 import destMaroc from "@/assets/dest-maroc.jpg";
 import destTanzanie from "@/assets/dest-tanzanie.jpg";
+import heroVoyages from "@/assets/voyages-hero-senegal.webp";
 
 const fallbackImages: Record<string, string> = {
   "Sénégal": destSenegal,
@@ -31,20 +32,27 @@ const Destinations = () => {
       {/* Hero Section */}
       <section className="relative w-full h-[50vh] min-h-[400px] flex flex-col items-center justify-center px-6 overflow-hidden pt-20">
         {/* Background Image */}
-        <div className="absolute inset-0 w-full h-full z-0">
-          <img src={destSenegal} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-espresso/50 z-10"></div>
+        <div className="absolute inset-0 w-full h-full z-0 bg-espresso">
+          <img
+            src={heroVoyages}
+            alt=""
+            className="w-full h-full object-cover object-[22%_50%] md:object-center"
+            fetchPriority="high"
+            decoding="async"
+          />
+          {/* Voile léger, plus marqué derrière le texte central, pour garder le coucher de soleil bien visible */}
+          <div className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,rgba(45,27,16,0.88)_0%,rgba(45,27,16,0.72)_55%,rgba(45,27,16,0.5)_100%)]"></div>
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-20 text-center max-w-3xl mx-auto">
-          <p className="font-dm-sans text-sm uppercase tracking-wider text-[#D9C6A5] font-bold mb-3 drop-shadow-md">
+        <div className="relative z-20 text-center max-w-3xl mx-auto [text-shadow:0_2px_14px_rgba(20,10,4,0.75)]">
+          <p className="font-dm-sans text-sm uppercase tracking-wider text-[#F6F1E8] font-bold mb-3">
             PROCHAINES AVENTURES
           </p>
           <h1 className="font-pp-neue-corp-compact text-5xl md:text-7xl font-semibold text-white tracking-tight mb-4 drop-shadow-lg">
             Explorez l'Afrique
           </h1>
-          <p className="max-w-xl mx-auto text-lg font-dm-sans font-medium text-white/90 leading-relaxed drop-shadow-md">
+          <p className="max-w-xl mx-auto text-lg font-dm-sans font-semibold text-white leading-relaxed">
             Hébergement, transport, activités et repas inclus selon le programme. Vous profitez du voyage, on s'occupe du reste.
           </p>
         </div>

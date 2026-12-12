@@ -82,6 +82,110 @@ export type Database = {
           },
         ]
       }
+      contact_messages: {
+        Row: {
+          created_at: string
+          destination: string | null
+          email: string
+          email_sent: boolean
+          id: string
+          message: string | null
+          nom: string
+          prenom: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          destination?: string | null
+          email: string
+          email_sent?: boolean
+          id?: string
+          message?: string | null
+          nom: string
+          prenom: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          destination?: string | null
+          email?: string
+          email_sent?: boolean
+          id?: string
+          message?: string | null
+          nom?: string
+          prenom?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      registrations: {
+        Row: {
+          admin_notes: string | null
+          allergies: string | null
+          assurance: string | null
+          autre: string | null
+          email_sent: boolean
+          engagement: string | null
+          source: string
+          status: string
+          age: number
+          created_at: string
+          email: string
+          id: string
+          nom: string
+          prenom: string
+          telephone: string
+          trip_id: string | null
+          trip_name: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          allergies?: string | null
+          assurance?: string | null
+          autre?: string | null
+          email_sent?: boolean
+          engagement?: string | null
+          source?: string
+          status?: string
+          age: number
+          created_at?: string
+          email: string
+          id?: string
+          nom: string
+          prenom: string
+          telephone: string
+          trip_id?: string | null
+          trip_name: string
+        }
+        Update: {
+          admin_notes?: string | null
+          allergies?: string | null
+          assurance?: string | null
+          autre?: string | null
+          email_sent?: boolean
+          engagement?: string | null
+          source?: string
+          status?: string
+          age?: number
+          created_at?: string
+          email?: string
+          id?: string
+          nom?: string
+          prenom?: string
+          telephone?: string
+          trip_id?: string | null
+          trip_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registrations_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "trips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       trip_photos: {
         Row: {
           created_at: string
