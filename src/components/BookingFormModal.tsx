@@ -316,7 +316,7 @@ const BookingFormModal: React.FC<BookingFormModalProps> = ({ isOpen, onClose, tr
                    <li>3. Nous t'enverrons les documents de voyage à signer par e-mail.</li>
                    <li>4. Ensuite, tu seras ajoutée au Groupe WhatsApp du Voyage.</li>
                  </ul>
-                 <p className="mt-4 font-bold text-citra-orange">Bienvenue dans l'aventure Goldie's !</p>
+                 <p className="mt-4 font-bold text-citra-orange">Bienvenue dans l'aventure African Tour !</p>
                </div>
             </div>
 
