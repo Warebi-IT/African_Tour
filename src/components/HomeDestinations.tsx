@@ -40,7 +40,7 @@ const HomeDestinations = () => {
             Explorez l'Afrique
           </h2>
           <p className="max-w-xl mx-auto text-lg font-dm-sans font-medium text-ink leading-relaxed">
-            Prochaines aventures : des voyages en groupe pour découvrir, rencontrer et partager.
+            Prochaines aventures : des voyages de groupe solidaires pour découvrir, rencontrer et partager.
             Hébergement, transport, activités et repas inclus selon le programme.
           </p>
         </div>

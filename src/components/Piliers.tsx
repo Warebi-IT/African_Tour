@@ -1,4 +1,4 @@
-import { Compass, Users, HeartHandshake, Wind, Handshake } from "lucide-react";
+import { Compass, Users, HeartHandshake } from "lucide-react";
 
 const piliers = [
   {
@@ -14,17 +14,7 @@ const piliers = [
   {
     icon: HeartHandshake,
     title: "Partager",
-    desc: "Vivre des moments authentiques avec les populations locales.",
-  },
-  {
-    icon: Wind,
-    title: "Déconnecter",
-    desc: "Sortir de la routine, profiter de l'instant et recharger les batteries.",
-  },
-  {
-    icon: Handshake,
-    title: "Contribuer",
-    desc: "Participer à une dimension solidaire construite avec des acteurs locaux.",
+    desc: "Vivre des moments authentiques et solidaires avec les populations locales.",
   },
 ];
 
@@ -43,7 +33,7 @@ const Piliers = () => (
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      <div className="grid sm:grid-cols-3 gap-5">
         {piliers.map(({ icon: Icon, title, desc }) => (
           <div
             key={title}

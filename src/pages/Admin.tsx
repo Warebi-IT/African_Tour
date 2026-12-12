@@ -7,6 +7,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import AdminTrips from "@/components/admin/AdminTrips";
 import AdminGallery from "@/components/admin/AdminGallery";
 import AdminUsers from "@/components/admin/AdminUsers";
+import AdminDashboard from "@/components/admin/AdminDashboard";
+import AdminRegistrations from "@/components/admin/AdminRegistrations";
+import AdminMessages from "@/components/admin/AdminMessages";
+import { useMessages, useRegistrations } from "@/components/admin/adminData";
 import logo from "@/assets/logo.png";
 import { LogOut, Shield } from "lucide-react";
 
@@ -151,6 +155,42 @@ const LoginForm = ({ isBootstrap, onLogin, onBootstrap }: LoginFormProps) => {
         )}
       </div>
     </div>
+  );
+};
+
+// Onglets du back-office, avec compteurs des demandes en attente
+const BackOffice = () => {
+  const [tab, setTab] = useState("dashboard");
+  const { data: registrations } = useRegistrations();
+  const { data: messages } = useMessages();
+
+  const badge = (n: number) =>
+    n > 0 && (
+      <span className="ml-2 rounded-full bg-primary px-1.5 text-xs font-bold text-primary-foreground">{n}</span>
+    );
+
+  return (
+    <Tabs value={tab} onValueChange={setTab}>
+      <TabsList className="mb-8 h-auto flex-wrap justify-start">
+        <TabsTrigger value="dashboard">Tableau de bord</TabsTrigger>
+        <TabsTrigger value="registrations">
+          Inscriptions{badge(registrations?.filter((r) => r.status === "nouveau").length ?? 0)}
+        </TabsTrigger>
+        <TabsTrigger value="messages">
+          Messages{badge(messages?.filter((m) => m.status === "nouveau").length ?? 0)}
+        </TabsTrigger>
+        <TabsTrigger value="trips">Voyages</TabsTrigger>
+        <TabsTrigger value="gallery">Galerie</TabsTrigger>
+        <TabsTrigger value="admins">Admins</TabsTrigger>
+      </TabsList>
+
+      <TabsContent value="dashboard"><AdminDashboard goTo={setTab} /></TabsContent>
+      <TabsContent value="registrations"><AdminRegistrations /></TabsContent>
+      <TabsContent value="messages"><AdminMessages /></TabsContent>
+      <TabsContent value="trips"><AdminTrips /></TabsContent>
+      <TabsContent value="gallery"><AdminGallery /></TabsContent>
+      <TabsContent value="admins"><AdminUsers /></TabsContent>
+    </Tabs>
   );
 };
 
@@ -319,18 +359,8 @@ const Admin = () => {
         </div>
       </header>
 
-      <div className="container mx-auto px-4 py-8 max-w-5xl">
-        <Tabs defaultValue="trips">
-          <TabsList className="mb-8">
-            <TabsTrigger value="trips">Voyages</TabsTrigger>
-            <TabsTrigger value="gallery">Galerie</TabsTrigger>
-            <TabsTrigger value="admins">Admins</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="trips"><AdminTrips /></TabsContent>
-          <TabsContent value="gallery"><AdminGallery /></TabsContent>
-          <TabsContent value="admins"><AdminUsers /></TabsContent>
-        </Tabs>
+      <div className="container mx-auto px-4 py-8 max-w-7xl">
+        <BackOffice />
       </div>
     </div>
   );

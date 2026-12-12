@@ -14,17 +14,23 @@ const Footer = () => {
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-12 w-12 rounded-full bg-cream-card flex items-center justify-center shrink-0 p-2">
-                <AnimatedLogo className="h-full w-full" />
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2 rounded-full shadow-lg hover:shadow-xl transition-all group mb-6"
+            >
+              <AnimatedLogo className="h-20 w-20 -my-6 -ml-4 -mr-[28px]" />
+              <div className="flex items-baseline gap-0">
+                <span className="font-pp-neue-corp-compact text-xl font-semibold tracking-tight text-ink leading-none group-hover:text-citra-orange transition-colors">
+                  African
+                </span>
+                <span className="font-pp-neue-corp-compact text-xl not-italic font-medium tracking-tight text-citra-orange leading-none">
+                  Tour
+                </span>
               </div>
- <span className="font-pp-neue-corp-compact text-3xl font-semibold tracking-tight text-cream-card leading-none">
-                African <span className="italic font-medium text-[#D9C6A5]">Tour</span>
-              </span>
-            </div>
+            </Link>
             <p className="text-cream-card/80 text-sm font-dm-sans font-medium leading-relaxed">
-              Des voyages de groupe immersifs en Afrique : découvrir, rencontrer,
-              partager, déconnecter et contribuer. Une aventure humaine, avant tout.
+              Des voyages de groupe solidaires en Afrique : découvrir, rencontrer,
+              partager. Une aventure humaine, avant tout.
             </p>
           </div>
 

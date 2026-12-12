@@ -46,8 +46,8 @@ const AboutConcept = () => {
             <span className="italic font-medium text-citra-orange">autrement</span>
           </h1>
           <p className="max-w-2xl mx-auto font-dm-sans text-xl md:text-2xl text-ink/70 font-medium leading-relaxed">
-            African Tour imagine des voyages de groupe pour découvrir l'Afrique autrement :
-            explorer, rencontrer, partager, déconnecter et vivre des expériences qui ont du sens.
+            African Tour imagine des voyages de groupe solidaires pour découvrir l'Afrique autrement :
+            explorer, rencontrer, partager et vivre des expériences qui ont du sens.
           </p>
         </div>
       </div>
@@ -57,7 +57,7 @@ const AboutConcept = () => {
         {/* 2. LE MANIFESTE EN BENTO GRID */}
         <div className="grid md:grid-cols-12 gap-6 mb-32 max-w-[1200px] mx-auto">
           {/* Main Statement */}
-          <div className="md:col-span-8 bg-pastel-sand/40 rounded-[40px] p-10 md:p-14 relative overflow-hidden group border border-white/50 shadow-sm">
+          <div className="md:col-span-12 bg-pastel-sand/40 rounded-[40px] p-10 md:p-14 relative overflow-hidden group border border-white/50 shadow-sm">
             <div className="absolute -top-10 -right-10 p-8 text-white group-hover:scale-110 transition-transform duration-700 opacity-80">
                <Globe size={250} strokeWidth={0.5} />
             </div>
@@ -67,16 +67,10 @@ const AboutConcept = () => {
               </h3>
               <p className="font-dm-sans text-lg md:text-xl text-ink/80 leading-relaxed max-w-xl font-medium">
                 African Tour n'est pas une agence ordinaire. Nous ne vendons pas seulement un séjour :
-                nous organisons des voyages en Afrique pensés pour créer des liens, des rencontres
+                nous organisons des voyages solidaires en Afrique, pensés pour créer des liens, des rencontres
                 et des souvenirs qui durent bien après le retour.
               </p>
             </div>
-          </div>
-
-          {/* Stat Box */}
-          <div className="md:col-span-4 bg-citra-orange text-white rounded-[40px] p-10 flex flex-col justify-center items-center text-center shadow-lg shadow-citra-orange/20 hover:-translate-y-2 transition-transform duration-500 relative overflow-hidden">
-            <p className="font-pp-neue-corp-compact text-7xl font-semibold mb-2 relative z-10">500+</p>
-            <p className="font-dm-sans text-sm uppercase tracking-widest font-bold opacity-90 relative z-10">Voyageurs embarqués</p>
           </div>
 
           {/* Quote Box */}
@@ -87,7 +81,7 @@ const AboutConcept = () => {
              <div className="text-citra-orange text-7xl font-serif leading-none mb-4 absolute top-8 left-8 opacity-40">"</div>
              <div className="relative z-10 mt-12">
                <p className="font-dm-sans text-xl md:text-2xl font-medium leading-relaxed mb-8">
-                  Une immersion authentique dans la culture, avec une empreinte positive et durable sur les communautés qui nous accueillent.
+                  Une immersion authentique dans la culture, guidée par la solidarité, avec une empreinte positive et durable sur les communautés qui nous accueillent.
                </p>
                <span className="inline-block bg-white/10 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
                  Ouvert à toutes et tous
@@ -100,10 +94,10 @@ const AboutConcept = () => {
              <h3 className="font-pp-neue-corp-compact text-3xl font-semibold text-ink mb-8 tracking-tight">L'expérience African Tour</h3>
              <ul className="space-y-5">
                {[
+                 "La solidarité au cœur du voyage : des actions locales menées avec nos partenaires",
                  "Des voyages en groupe, seul, en couple ou entre amis",
                  "Un package logistique tout inclus (hors vol)",
-                 "Une immersion authentique et éthique",
-                 "Des actions de solidarité locale, quand le programme le permet"
+                 "Une immersion authentique et éthique"
                ].map((item, i) => (
                  <li key={i} className="flex items-center gap-5 font-dm-sans text-lg text-ink/80 font-medium group">
                    <div className="w-10 h-10 rounded-full bg-pastel-sage/30 flex flex-shrink-0 items-center justify-center text-ink group-hover:bg-citra-orange group-hover:text-white transition-colors duration-300">
