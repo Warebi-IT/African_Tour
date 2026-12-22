@@ -66,7 +66,7 @@ const Navbar = () => {
         {/* Social Links (Desktop) */}
         <div className="hidden xl:flex items-center gap-2 mr-2 bg-white/95 backdrop-blur-md px-3 py-2 rounded-full shadow-lg">
           <a
-            href="https://www.instagram.com/africantour.voyages/"
+            href="https://www.instagram.com/african__tour/"
             target="_blank"
             rel="noopener noreferrer"
             className="w-8 h-8 rounded-full flex items-center justify-center text-ink/70 hover:bg-citra-orange hover:text-ink transition-all"
@@ -75,7 +75,7 @@ const Navbar = () => {
             <Instagram size={16} />
           </a>
           <a
-            href="https://www.tiktok.com/@africantour.voyages"
+            href="https://www.tiktok.com/@african_tour"
             target="_blank"
             rel="noopener noreferrer"
             className="w-8 h-8 rounded-full flex items-center justify-center text-ink/70 hover:bg-citra-orange hover:text-ink transition-all"
@@ -88,11 +88,11 @@ const Navbar = () => {
         </div>
         
         <Link
-          to="/contact"
+          to="/contact#inscription"
           className="hidden xl:inline-flex items-center justify-center gap-2 bg-ink text-white px-6 py-3 rounded-full text-sm font-dm-sans font-bold shadow-lg transition-transform hover:scale-105"
         >
           <CalendarPlus size={14} strokeWidth={2} />
-          Réserver
+          Je m'inscris
         </Link>
 
         {/* Mobile toggle (shown only on small screens) */}
@@ -128,12 +128,12 @@ const Navbar = () => {
             ))}
             <li className="pt-4">
               <Link
-                to="/contact"
+                to="/contact#inscription"
                 onClick={() => setOpen(false)}
                 className="inline-flex w-full items-center justify-center gap-2 bg-ink text-white px-6 py-4 rounded-full text-base font-dm-sans font-bold shadow-lg"
               >
                 <CalendarPlus size={18} strokeWidth={2} />
-                Réserver
+                Je m'inscris
               </Link>
             </li>
           </ul>

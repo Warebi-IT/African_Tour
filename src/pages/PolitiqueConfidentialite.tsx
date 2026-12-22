@@ -63,7 +63,7 @@ const PolitiqueConfidentialite = () => {
               <li>Droit à la portabilité de vos données.</li>
             </ul>
             <p>
-              Pour exercer ces droits, contactez-nous à : <a href="mailto:contact@africantour.com">contact@africantour.com</a>.
+              Pour exercer ces droits, contactez-nous à : <a href="mailto:contact.theafricantour@gmail.com">contact.theafricantour@gmail.com</a>.
             </p>
 
             <h2>6. Cookies</h2>

@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { MapPin, ArrowRight, Users, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import destSenegal from "@/assets/dest-senegal.jpg";
+import { useSpotsLeft, spotsLabel } from "@/hooks/useSpotsLeft";
 import destMaroc from "@/assets/dest-maroc.jpg";
 import destTanzanie from "@/assets/dest-tanzanie.jpg";
 
@@ -13,6 +14,7 @@ const fallbackImages: Record<string, string> = {
 };
 
 const HomeDestinations = () => {
+  const spotsLeft = useSpotsLeft();
   const { data: trips } = useQuery({
     queryKey: ["public-trips-home"],
     queryFn: async () => {
@@ -111,7 +113,7 @@ const HomeDestinations = () => {
                     <span>•</span>
                     <div className="flex items-center gap-1">
                       <Users size={14} />
-                      <span>{(d as any).spots_left ?? 8} Places restantes</span>
+                      <span>{spotsLeft(d) !== null ? spotsLabel(spotsLeft(d)!) : "Places limitées"}</span>
                     </div>
                   </div>
 

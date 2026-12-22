@@ -3,9 +3,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
 import { MapPin, Clock, Users, ArrowRight } from "lucide-react";
 import destSenegal from "@/assets/dest-senegal.jpg";
+import { useSpotsLeft, spotsLabel } from "@/hooks/useSpotsLeft";
 import destMaroc from "@/assets/dest-maroc.jpg";
 import destTanzanie from "@/assets/dest-tanzanie.jpg";
-import heroVoyages from "@/assets/voyages-hero-senegal.webp";
+import heroVoyages from "@/assets/voyages-hero-plage.jpg";
 
 const fallbackImages: Record<string, string> = {
   "Sénégal": destSenegal,
@@ -14,6 +15,7 @@ const fallbackImages: Record<string, string> = {
 };
 
 const Destinations = () => {
+  const spotsLeft = useSpotsLeft();
   const { data: trips } = useQuery({
     queryKey: ["public-trips"],
     queryFn: async () => {
@@ -36,12 +38,12 @@ const Destinations = () => {
           <img
             src={heroVoyages}
             alt=""
-            className="w-full h-full object-cover object-[22%_50%] md:object-center"
+            className="w-full h-full object-cover object-[50%_68%]"
             fetchPriority="high"
             decoding="async"
           />
-          {/* Voile léger, plus marqué derrière le texte central, pour garder le coucher de soleil bien visible */}
-          <div className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,rgba(45,27,16,0.88)_0%,rgba(45,27,16,0.72)_55%,rgba(45,27,16,0.5)_100%)]"></div>
+          {/* Voile sombre, plus marqué derrière le texte central, pour garder les écritures lisibles */}
+          <div className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,rgba(20,12,6,0.8)_0%,rgba(20,12,6,0.62)_55%,rgba(20,12,6,0.45)_100%)]"></div>
         </div>
 
         {/* Hero Content */}
@@ -125,7 +127,7 @@ const Destinations = () => {
                     <span>•</span>
                     <div className="flex items-center gap-1">
                       <Users size={14} />
-                      <span>{(d as any).spots_left ?? 8} Places restantes</span>
+                      <span>{spotsLeft(d) !== null ? spotsLabel(spotsLeft(d)!) : "Places limitées"}</span>
                     </div>
                   </div>
                   
