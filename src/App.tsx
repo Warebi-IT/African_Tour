@@ -19,9 +19,10 @@ import SetPassword from "./pages/SetPassword.tsx";
 import NotFound from "./pages/NotFound.tsx";
 // Page « Avis » masquée (réactiver : décommenter l'import et la route /avis)
 // import Avis from "./pages/Avis.tsx";
-import MentionsLegales from "./pages/MentionsLegales.tsx";
+// Pages masquées temporairement (réactiver : décommenter import, route et lien du pied de page)
+// import MentionsLegales from "./pages/MentionsLegales.tsx";
 import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite.tsx";
-import CGV from "./pages/CGV.tsx";
+// import CGV from "./pages/CGV.tsx";
 import CookieBanner from "./components/CookieBanner.tsx";
 import ScrollToTop from "@/components/ScrollToTop";
 
@@ -63,9 +64,9 @@ const App = () => (
               <Route path="/mfa-setup" element={<MfaSetup />} />
               <Route path="/mfa-verify" element={<MfaVerify />} />
               <Route path="/set-password" element={<SetPassword />} />
-              <Route path="/mentions-legales" element={<MentionsLegales />} />
+              {/* <Route path="/mentions-legales" element={<MentionsLegales />} /> */}
               <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
-              <Route path="/cgv" element={<CGV />} />
+              {/* <Route path="/cgv" element={<CGV />} /> */}
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

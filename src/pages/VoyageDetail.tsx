@@ -7,8 +7,10 @@ import Footer from "@/components/Footer";
 import { MapPin, Calendar, Clock, ArrowLeft, ArrowRight, CheckCircle, Users, X, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import BookingFormModal from "@/components/BookingFormModal";
+import { useSpotsLeft, spotsLabel } from "@/hooks/useSpotsLeft";
 
 const VoyageDetail = () => {
+  const spotsLeft = useSpotsLeft();
   const { id } = useParams<{ id: string }>();
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
@@ -298,7 +300,7 @@ const VoyageDetail = () => {
               <div className="flex items-center gap-3 font-dm-sans text-ink/80">
                 <Users size={18} className="text-citra-orange" />
                 <span className="font-dm-sans text-sm font-bold uppercase tracking-wider">
-                  {(trip as any).spots_left ?? 8} places restantes sur {(trip as any).total_spots ?? 12}
+                  {spotsLeft(trip) !== null ? spotsLabel(spotsLeft(trip)!) : "Places limitées"}
                 </span>
               </div>
               <div className="flex items-center gap-3 font-dm-sans text-ink/80">
@@ -320,18 +322,27 @@ const VoyageDetail = () => {
               </div>
             )}
 
-            {trip.payment_link ? (
-              <Button 
-                onClick={() => setIsBookingModalOpen(true)}
-                className="w-full rounded-full shadow-md bg-white/50 backdrop-blur-sm text-ink hover:bg-ink hover:text-cream-card font-dm-sans font-bold h-14 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl mt-4"
+            <div className="border-t border-ink/5 pt-6 space-y-3">
+              <Button
+                asChild
+                className="w-full rounded-full shadow-md bg-citra-orange text-white hover:bg-ink font-dm-sans font-bold h-14 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                Réserver maintenant
+                <Link to={`/contact?voyage=${trip.id}#inscription`}>Je m'inscris</Link>
               </Button>
-            ) : (
-              <Button disabled className="w-full rounded-full shadow-sm h-14 bg-white/30 text-ink/40 font-dm-sans cursor-not-allowed mt-4">
-                Réservation bientôt disponible
-              </Button>
-            )}
+              <p className="font-dm-sans text-sm text-ink/80 leading-relaxed">
+                <strong>Inscris-toi d'abord</strong> pour bénéficier de la réservation de ta place. Si tu es sûr(e) de partir,
+                tu peux ensuite régler la totalité directement ou payer en plusieurs fois.
+              </p>
+              {trip.payment_link && (
+                <Button
+                  variant="outline"
+                  onClick={() => setIsBookingModalOpen(true)}
+                  className="w-full rounded-full font-dm-sans font-bold h-12"
+                >
+                  Je suis sûr(e) de partir : régler
+                </Button>
+              )}
+            </div>
           </aside>
         </div>
       </section>

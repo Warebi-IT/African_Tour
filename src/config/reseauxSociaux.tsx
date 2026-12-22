@@ -30,14 +30,14 @@ const LinktreeIconSvg = ({ className }: { className?: string }) => (
 export const RESEAUX_SOCIAUX: ReseauSocial[] = [
   {
     nom: "Instagram",
-    url: "https://www.instagram.com/africantour.voyages/",
+    url: "https://www.instagram.com/african__tour/",
     icone: Instagram,
     actif: true,
     externe: true,
   },
   {
     nom: "TikTok",
-    url: "https://www.tiktok.com/@africantour.voyages",
+    url: "https://www.tiktok.com/@african_tour",
     icone: TikTokIconSvg,
     actif: true,
     externe: true,
@@ -86,7 +86,7 @@ export const RESEAUX_SOCIAUX: ReseauSocial[] = [
   },
   {
     nom: "Email",
-    url: "contact@africantour.com",
+    url: "contact.theafricantour@gmail.com",
     icone: Mail,
     actif: true,
     externe: false,

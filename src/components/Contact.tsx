@@ -47,7 +47,7 @@ const Contact = () => {
               </p>
               <div className="flex items-center gap-3">
                 <a
-                  href="https://www.instagram.com/africantour.voyages/"
+                  href="https://www.instagram.com/african__tour/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full shadow-lg bg-white/20 border border-white/30 flex items-center justify-center text-white hover:bg-citra-orange hover:text-ink hover:scale-110 transition-all duration-300"
@@ -56,7 +56,7 @@ const Contact = () => {
                   <Instagram size={18} />
                 </a>
                 <a
-                  href="https://www.tiktok.com/@africantour.voyages"
+                  href="https://www.tiktok.com/@african_tour"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full shadow-lg bg-white/20 border border-white/30 flex items-center justify-center text-white hover:bg-citra-orange hover:text-ink hover:scale-110 transition-all duration-300"

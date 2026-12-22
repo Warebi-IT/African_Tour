@@ -57,9 +57,9 @@ const Footer = () => {
               </ul>
               <ul className="space-y-3">
                 {[
-                  { label: "Mentions Légales", to: "/mentions-legales" },
+                  // Masqué temporairement : { label: "Mentions Légales", to: "/mentions-legales" },
                   { label: "Confidentialité", to: "/politique-confidentialite" },
-                  { label: "CGV", to: "/cgv" },
+                  // Masqué temporairement : { label: "CGV", to: "/cgv" },
                 ].map((l) => (
                   <li key={l.label}>
                     <Link to={l.to} className="text-sm font-dm-sans font-medium text-cream-card/70 hover:text-citra-orange transition-colors">
@@ -80,7 +80,7 @@ const Footer = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <a
-                    href="https://www.instagram.com/africantour.voyages/"
+                    href="https://www.instagram.com/african__tour/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 rounded-full shadow-sm bg-white/10 flex items-center justify-center text-cream-card hover:bg-citra-orange hover:text-ink hover:shadow-md transition-all duration-300 hover:-translate-y-1"
@@ -97,7 +97,7 @@ const Footer = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <a
-                    href="https://www.tiktok.com/@africantour.voyages"
+                    href="https://www.tiktok.com/@african_tour"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 rounded-full shadow-sm bg-white/10 flex items-center justify-center text-cream-card hover:bg-citra-orange hover:text-ink hover:shadow-md transition-all duration-300 hover:-translate-y-1"
@@ -116,7 +116,7 @@ const Footer = () => {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <a
-                    href="mailto:contact@africantour.com"
+                    href="mailto:contact.theafricantour@gmail.com"
                     className="w-12 h-12 rounded-full shadow-sm bg-white/10 flex items-center justify-center text-cream-card hover:bg-citra-orange hover:text-ink hover:shadow-md transition-all duration-300 hover:-translate-y-1"
                     aria-label="Email"
                   >

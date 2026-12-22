@@ -36,7 +36,7 @@ const MentionsLegales = () => {
             <h2>3. Contact</h2>
             <p>
               Pour toute question ou demande d'information, vous pouvez nous contacter :<br/>
-              Par email : <a href="mailto:contact@africantour.com">contact@africantour.com</a><br/>
+              Par email : <a href="mailto:contact.theafricantour@gmail.com">contact.theafricantour@gmail.com</a><br/>
               Par téléphone : [Votre Numéro]
             </p>
 
